@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barcode scanner test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Barcode scanner test</h1>
+
+    <div class="viewfinder">
+      <video id="video" autoplay muted playsinline></video>
+      <div class="laser" id="laser" hidden></div>
+    </div>
+
+    <p id="status" role="status">Press Start scanner to begin.</p>
+
+    <div class="buttons">
+      <button id="startBtn" type="button">Start scanner</button>
+      <button id="stopBtn" type="button" class="secondary" disabled>Stop scanner</button>
+    </div>
+
+    <section aria-live="polite">
+      <h2>Last barcode</h2>
+      <output id="latest">None yet</output>
+    </section>
+
+    <form id="manualForm">
+      <label for="manualInput">Or type the barcode number</label>
+      <div class="row">
+        <input id="manualInput" inputmode="numeric" autocomplete="off" maxlength="48">
+        <button type="submit">Add</button>
+      </div>
+    </form>
+
+    <section>
+      <h2>Scanned codes (<span id="count">0</span>)</h2>
+      <ol id="list"></ol>
+      <button id="clearBtn" type="button" class="secondary">Clear list</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/barcode-detector@3.2.6/dist/iife/ponyfill.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
